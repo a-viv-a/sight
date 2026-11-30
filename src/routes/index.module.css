@@ -55,6 +55,45 @@
   }
 }
 
+.pronounHint {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: underline dotted;
+  text-underline-offset: .2em;
+}
+
+.pronoun {
+  border-radius: .25em;
+  padding-inline: .1em;
+  margin-inline: -.1em;
+  transition: background-color .25s ease-in-out;
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@media (hover: hover) {
+  .page:has(.pronounHint:hover) .pronoun {
+    background-color: color-mix(in oklch, var(--color-signature) 25%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pronoun.beckon {
+    animation: beckon 1.5s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pronoun.beckon {
+    background-color: color-mix(in oklch, var(--color-signature) 25%, transparent);
+  }
+}
+
+@keyframes beckon {
+  from { background-color: color-mix(in oklch, var(--color-signature) 50%, transparent); }
+}
+
 .misspelled {
   position: relative;
   &::after {
@@ -84,6 +123,20 @@
   }
 }
 
+.swift {
+  color: light-dark(oklch(0.574 0.199 31.6), oklch(0.682 0.199 31.6));
+  &:hover {
+    color: light-dark(oklch(0.46 0.17 31.6), oklch(0.8 0.15 31.6));
+  }
+}
+
+/* viewBox is cropped to the bird, so it sits on the baseline at cap height */
+.swiftIcon {
+  block-size: .72em;
+  inline-size: auto;
+  margin-inline-end: .2em;
+}
+
 .name {
   margin: 0;
 }
@@ -102,10 +155,7 @@
   color: inherit;
 }
 
-/* the email tucks in beside the A's descender, just under the rest of the word.
-   both live in one grid cell the size of the signature. margins in % resolve against that
-   width, so the offsets scale with it: in the resting frame the descender's right edge is at
-   ~26% of the width, and the word's lowest point is ~75% down, which is ~44% of the width */
+/* % margins resolve against the signature's width, so the email scales with it */
 .signed {
   display: grid;
   inline-size: fit-content;
