@@ -1,16 +1,17 @@
-/* https://github.com/xaverh/theme-ysgrifennwr/blob/master/themes/ysgrifennwr.json */
+/* light: https://github.com/xaverh/theme-ysgrifennwr/blob/master/themes/ysgrifennwr.json
+   dark: a quieter theme. greys for the syntax, the signature's pink for the values */
 
 .file {
-  background-color: #f9f8f4;
+  background-color: light-dark(#f9f8f4, #262626);
   padding: var(--s1);
   border-radius: .25ch;
-  border: solid var(--s-6) var(--color-lightish);
+  border: solid var(--s-6) light-dark(var(--color-lightish), #3a3a3a);
   width: 100%;
   overflow-x: auto;
 }
 
 .groupHead {
-  color: #7B4474;
+  color: light-dark(#7B4474, var(--color-dark));
 }
 
 .groupBody {
@@ -20,25 +21,26 @@
 }
 
 .key {
-  color: #B062A7;
+  color: light-dark(#B062A7, #a0a0a0);
 }
 
 .val {
   text-wrap: nowrap;
+  color: light-dark(var(--color-dark), #6f6f6f);
   & * {
-    color: #2C65B5;
+    color: light-dark(#2C65B5, var(--color-signature));
   }
   & a {
     text-decoration-skip-ink: auto;
     transition: color ease-in-out .35s;
     &:hover {
-      color: #A25D0E;
+      color: light-dark(#A25D0E, var(--color-dark));
     }
   }
 }
 
 .comment {
-  color: #B8B8B8;
+  color: light-dark(#B8B8B8, #6b6b6b);
 }
 
 .fullwidth {

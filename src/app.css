@@ -12,6 +12,8 @@ body::-webkit-scrollbar, body::-webkit-scrollbar-button { display: none; } /* Ch
 }
 
 :root {
+    /* we do our own dark mode, so browsers shouldn't auto-darken the page */
+    color-scheme: light dark;
     /* https://every-layout.dev/rudiments/modular-scale/ */
     --font-plain: Helvetica Neue,Helvetica,Arial,sans-serif;
     --font-serif: Georgia,serif;
@@ -58,14 +60,40 @@ body::-webkit-scrollbar, body::-webkit-scrollbar-button { display: none; } /* Ch
   }
 }
 
+/* dark mode swaps the tokens: "dark" stays the text color and "light" the background */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-dark: #ececec;
+    --color-darkish: #b0b0b0;
+    --color-lightish: #444;
+    /* softer than the photo pages' #1a1a1a, which is that dark so photos read true */
+    --color-light: #2a2a2a;
+    /* same hue as the light ink, lightened for a dark page */
+    --color-signature: oklch(0.74 0.185 351);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (color-gamut: p3) {
+  :root {
+    /* the most chroma p3 has at this lightness, so it stays in gamut */
+    --color-signature: color(display-p3 1 0.388 0.73);
+  }
+}
+
 @media (prefers-contrast: more) {
   :root {
     --color-signature: var(--color-dark);
   }
 }
 
+/* the photo pages are always dark, and use the tokens as literal greys on their own dark
+   background. pinned here at the root (not on the layout) so portals like the lightbox get them too */
 :root:has([data-theme="dark"]) {
     background-color: #1a1a1a;
+    --color-dark: #050505;
+    --color-darkish: #404040;
+    --color-lightish: #e6e6e6;
+    --color-light: #fafafa;
 }
 
 code {

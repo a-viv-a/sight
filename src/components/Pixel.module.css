@@ -14,7 +14,8 @@
   max-width: var(--measure);
   gap: var(--s-3);
   padding: var(--s-3);
-  background-color: var(--color-dark);
+  /* a black frame around the art in both color schemes, so not the theme tokens */
+  background-color: #050505;
 }
 
 .create {
@@ -30,7 +31,7 @@
     stroke-linejoin: round;
   }
   &:hover path {
-    stroke: var(--color-light);
+    stroke: #fafafa;
   }
 }
 
@@ -48,7 +49,8 @@
     max-width: 256px;
     width: 100vmin;
     flex: 1 1 auto;
-    border: solid var(--border-thin) var(--color-dark);
+    /* frames around the art stay black in both color schemes, like the gallery */
+    border: solid var(--border-thin) #050505;
   }
   & .palette {
     flex: 1 0 var(--s3);
@@ -61,7 +63,7 @@
       flex-grow: 1;
       flex-shrink: 1;
       transition: margin ease-in-out .1s;
-      border: var(--border-thin) solid var(--color-dark);
+      border: var(--border-thin) solid #050505;
       &:not(.selectedColor) {
         margin-left: var(--s-1);
       }

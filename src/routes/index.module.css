@@ -76,11 +76,11 @@
 }
 
 .subtle {
-  color: oklch(0.37 0.1401 257.55);
+  color: light-dark(oklch(0.37 0.1401 257.55), oklch(0.78 0.11 257.55));
   text-decoration-skip-ink: auto;
   transition: color ease-in-out .35s;
   &:hover {
-    color: #A25D0E;
+    color: light-dark(#A25D0E, oklch(0.8 0.13 65));
   }
 }
 
