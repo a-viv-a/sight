@@ -23,6 +23,7 @@
               nodejs_22
               wrangler
               just
+              potrace
               typescript
               typescript-language-server
             ];

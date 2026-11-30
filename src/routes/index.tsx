@@ -4,9 +4,16 @@ import NavArrow from "~/components/NavArrow";
 import Toml from "~/components/Toml";
 import { clientOnly } from "@solidjs/start";
 import Metadata from "~/components/Metadata";
+import Signature from "~/components/Signature";
 
-const Email: Component<{ address: string }> = props =>
-  <a class={styles.email} href={`mailto:${props.address}`} title={props.address}>{props.address}</a>
+// sits under the signature, which already reads as the local part, so only the domain shows.
+// the local part is still there for screen readers, find in page, and copying
+const Email: Component<{ address: string }> = props => {
+  const at = () => props.address.indexOf("@");
+  return <a class={styles.email} href={`mailto:${props.address}`} title={props.address}>
+    <span class={styles.visuallyHidden}>{props.address.slice(0, at())}</span>{props.address.slice(at())}
+  </a>
+}
 
 const pronounsList = [
   "she",
@@ -77,8 +84,17 @@ export default function Home() {
           description="Compiler engineer. We should get in touch!"
           canonical="https://aviva.gay"
         />
-        <h1>Aviva Ruben</h1>
-        <Email address="aviva@rubenfamily.com" />
+        <div class={styles.signed}>
+          <h1 class={styles.name}>
+            {/* a second way to click through to the email. the link below is the one
+                screen readers and keyboards get, so this one stays out of their way */}
+            <a href="mailto:aviva@rubenfamily.com" tabindex="-1" aria-hidden="true" class={styles.signatureLink}>
+              <Signature />
+            </a>
+            <span class={styles.visuallyHidden}>Aviva Ruben</span>
+          </h1>
+          <Email address="aviva@rubenfamily.com" />
+        </div>
         <NavArrow goto={() => details} direction="down" />
       </div>
       <div class={styles.page} ref={details}>

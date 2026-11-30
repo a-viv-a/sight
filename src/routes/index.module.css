@@ -83,3 +83,42 @@
     color: #A25D0E;
   }
 }
+
+.name {
+  margin: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.signatureLink {
+  display: block;
+  color: inherit;
+}
+
+/* the email tucks in beside the A's descender, just under the rest of the word.
+   both live in one grid cell the size of the signature. margins in % resolve against that
+   width, so the offsets scale with it: in the resting frame the descender's right edge is at
+   ~26% of the width, and the word's lowest point is ~75% down, which is ~44% of the width */
+.signed {
+  display: grid;
+  inline-size: fit-content;
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+
+  & > .email {
+    align-self: start;
+    justify-self: start;
+    margin-inline-start: 39%;
+    margin-block-start: 47%;
+    white-space: nowrap;
+  }
+}

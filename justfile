@@ -36,6 +36,9 @@ photos *flags:
 photos-init image_dir slug title *flags:
     npx tsx scripts/process-photos.ts init {{image_dir}} --slug={{slug}} --title="{{title}}" {{flags}}
 
+signature:
+    npx tsx scripts/process-signature.ts
+
 moderate *args:
     npx tsx scripts/moderate.ts {{args}}
 

@@ -1,0 +1,71 @@
+/* which strip entry is showing. registered as an integer so it animates in whole steps */
+@property --sig-frame {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.signature {
+  /* knobs */
+  --sig-write: 250ms; /* per frame while writing */
+  --sig-boil: 250ms; /* per frame while boiling */
+  --sig-width: min(85vw, 20rem);
+  --sig-color: var(--color-signature);
+
+  /* static state: reduced motion, and anything that can't run the animation */
+  --sig-frame: var(--rest);
+
+  display: block;
+  inline-size: var(--sig-width);
+  aspect-ratio: var(--w) / var(--h);
+  color: var(--sig-color);
+
+  & svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature {
+    animation: sig-write calc(var(--sig-write) * var(--rest)) steps(var(--rest), end) both;
+  }
+
+  /* set by the idle scheduler. the write animation is listed again so it isn't restarted */
+  .signature[data-boil] {
+    animation:
+      sig-write calc(var(--sig-write) * var(--rest)) steps(var(--rest), end) both,
+      sig-boil calc(var(--sig-boil) * var(--boil-steps)) steps(var(--boil-steps), end) var(--boil-count, 1);
+  }
+
+  .signature[data-boil="loop"] {
+    --boil-count: infinite;
+  }
+}
+
+/* writing: strip entries 0 .. rest, holding on rest */
+@keyframes sig-write {
+  from { --sig-frame: 0; }
+  to { --sig-frame: var(--rest); }
+}
+
+/* one boil cycle: boil-start .. boil-start+boil-steps-1. afterwards the write animation's
+   fill takes over again, which is the resting frame the cycle ends on */
+@keyframes sig-boil {
+  from { --sig-frame: var(--boil-start); }
+  to { --sig-frame: calc(var(--boil-start) + var(--boil-steps)); }
+}
+
+/* px in an svg transform are user units, i.e. one frame is --h px tall */
+.strip {
+  transform: translateY(calc(var(--sig-frame) * var(--h) * -1px));
+}
+
+@media (forced-colors: active) {
+  .signature {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+}

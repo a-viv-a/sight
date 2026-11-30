@@ -22,6 +22,9 @@ body::-webkit-scrollbar, body::-webkit-scrollbar-button { display: none; } /* Ch
     --color-lightish: #e6e6e6;
     --color-light: #fafafa;
     --color-mid: grey;
+    /* the signature's ink. it's oklch(0.44 0.355 351), which is past even rec2020, so
+       sRGB screens get the chroma reduced until it fits, keeping lightness and hue */
+    --color-signature: oklch(0.44 0.183 351);
     --ratio: 1.5;
     --s-7: calc(var(--s-6) / var(--ratio));
     --s-6: calc(var(--s-5) / var(--ratio));
@@ -46,6 +49,19 @@ body::-webkit-scrollbar, body::-webkit-scrollbar-button { display: none; } /* Ch
     font-family: var(--font-plain);
     background-color: var(--color-light);
     color: var(--color-dark);
+}
+
+@media (color-gamut: p3) {
+  :root {
+    /* clipped to p3 explicitly, so every browser shows the same color */
+    --color-signature: color(display-p3 0.689 0 0.398);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-signature: var(--color-dark);
+  }
 }
 
 :root:has([data-theme="dark"]) {
