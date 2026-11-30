@@ -59,7 +59,6 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   text-decoration: underline dotted;
-  text-underline-offset: .2em;
 }
 
 .pronoun {

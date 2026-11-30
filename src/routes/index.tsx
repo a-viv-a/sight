@@ -148,12 +148,12 @@ export default function Home() {
         <p>
           I do my best to work on the <A href="https://www.swift.org/" class={styles.swift}><SwiftIcon />Swift</A> compiler. <Pronoun ref={el => pronoun = el} /> I love backpacking, running, ttrpgs, board games, programming.
           Sometimes I take photos or make earrings.
-          We should get in touch! If you are in SF we should get coffee{"\u00a0"}<AngelCat />
+          We should get in touch! I'm on indefinite break from "the internet", so all my social media is inactive. If you are in SF we should get coffee{"\u00a0"}<AngelCat />
         </p>
         <Toml.File>
           <Toml.Group head="contact-info">
             {/*<Toml.KV key="bluesky" val="aviva.gay" link="https://deer.social/profile/did:plc:jx4g6baqkwdlonylsetvpu7c" />*/}
-            <Toml.KV key="discord" val="a.viv.a" />
+            {/*<Toml.KV key="discord" val="a.viv.a" />*/}
             <Toml.KV key="github" val="a-viv-a" link="https://github.com/a-viv-a" />
             {/*<Toml.KV key="tangled" val="aviva.gay" link="https://tangled.org/did:plc:jx4g6baqkwdlonylsetvpu7c" />*/}
             <Toml.Comment>ask for phone/signal!</Toml.Comment>
