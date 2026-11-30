@@ -1,0 +1,14 @@
+.angelCat {
+  display: inline-block;
+  /* clockwise puts the eyes on top and turns the 3 into a mouth */
+  rotate: 90deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sway 2.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sway {
+  from { rotate: 84deg; }
+  to { rotate: 96deg; }
+}

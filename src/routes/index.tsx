@@ -5,6 +5,7 @@ import Toml from "~/components/Toml";
 import { clientOnly } from "@solidjs/start";
 import Metadata from "~/components/Metadata";
 import Signature from "~/components/Signature";
+import AngelCat from "~/components/AngelCat";
 
 // sits under the signature, which already reads as the local part, so only the domain shows.
 // the local part is still there for screen readers, find in page, and copying
@@ -100,24 +101,25 @@ export default function Home() {
       <div class={styles.page} ref={details}>
         <NavArrow goto={() => landing} direction="up" />
         <p>
-          I do my best to work on compilers. <Pronoun /> I love backpacking, running, ttrpgs, board games, programming.
-          Sometimes I take photos or make earrings with beads.
-          We should get in touch!
+          I do my best to work on the Swift compiler. <Pronoun /> I love backpacking, running, ttrpgs, board games, programming.
+          Sometimes I take photos or make earrings.
+          We should get in touch! If you are in SF we should get coffee{"\u00a0"}<AngelCat />
         </p>
         <Toml.File>
           <Toml.Group head="contact-info">
-            <Toml.KV key="bluesky" val="aviva.gay" link="https://deer.social/profile/did:plc:jx4g6baqkwdlonylsetvpu7c" />
+            {/*<Toml.KV key="bluesky" val="aviva.gay" link="https://deer.social/profile/did:plc:jx4g6baqkwdlonylsetvpu7c" />*/}
             <Toml.KV key="discord" val="a.viv.a" />
             <Toml.KV key="github" val="a-viv-a" link="https://github.com/a-viv-a" />
-            <Toml.KV key="tangled" val="aviva.gay" link="https://tangled.org/did:plc:jx4g6baqkwdlonylsetvpu7c" />
+            {/*<Toml.KV key="tangled" val="aviva.gay" link="https://tangled.org/did:plc:jx4g6baqkwdlonylsetvpu7c" />*/}
             <Toml.Comment>ask for phone/signal!</Toml.Comment>
             <Toml.KV key="email" val="aviva@rubenfamily.com" link="mailto:aviva@rubenfamily.com" />
           </Toml.Group>
         </Toml.File>
         <p>
-        You can see what I'm working on right now on my <A href="https://github.com/a-viv-a">github</A>,
+        You can find a couple (old) projects on my <A href="https://github.com/a-viv-a">github</A>,
         including the <A href="https://github.com/a-viv-a/sight">source for this website</A>.
         I've written one <A href="https://whtwnd.com/aviva.gay">blog post on whitewind</A>, I'd like to write more about PL.
+        You should go click on my pronoun to unlock more pronouns {"<3"}
         </p>
         {/*
         suspense will trip when awaiting the import
